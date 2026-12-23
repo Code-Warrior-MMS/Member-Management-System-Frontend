@@ -2,6 +2,11 @@ import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './shared/components/Layout';
 import { AuthProvider, LoginPage, RoleManagementPage, useAuth } from './features/auth';
+import {
+  MemberIdCardPage,
+  MembersDirectoryPage,
+  RegistrationPage,
+} from './features/registration';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { token } = useAuth();
@@ -25,35 +30,34 @@ const DashboardPlaceholder: React.FC = () => {
   );
 };
 
-const RegisterPlaceholder: React.FC = () => (
-  <div className="min-h-screen flex items-center justify-center bg-slate-50 p-6">
-    <div className="max-w-md w-full bg-white border border-slate-200 rounded-xl p-8 text-center shadow-sm">
-      <h1 className="text-xl font-bold text-slate-900">Online Member Registration</h1>
-      <p className="text-sm text-slate-500 mt-2">
-        This page will be implemented by Member 2 (<code>registration-service</code>).
-      </p>
-      <a
-        href="/login"
-        className="inline-block mt-6 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition"
-      >
-        Back to Sign In
-      </a>
-    </div>
-  </div>
-);
-
 export function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPlaceholder />} />
+          <Route path="/register" element={<RegistrationPage />} />
           <Route
             path="/dashboard"
             element={
               <ProtectedRoute>
                 <DashboardPlaceholder />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/my-id"
+            element={
+              <ProtectedRoute>
+                <MemberIdCardPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/members"
+            element={
+              <ProtectedRoute>
+                <MembersDirectoryPage />
               </ProtectedRoute>
             }
           />
