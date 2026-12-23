@@ -7,6 +7,7 @@ import {
   CreditCard,
   LayoutGrid,
   LogOut,
+  QrCode,
   Shield,
   Tag,
   Users,
@@ -31,7 +32,8 @@ export const Layout = ({ children, serviceLabel = 'mms-portal' }: LayoutProps) =
   const navItems = [
     { to: '/dashboard', label: 'Dashboard', icon: LayoutGrid, ready: true, roles: ['MEMBER', 'ADMIN_APPROVER', 'FINANCE_OFFICER'] },
     { to: '/dashboard', label: 'Approvals', icon: ClipboardCheck, ready: false, roles: ['ADMIN_APPROVER'] },
-    { to: '/dashboard', label: 'Members', icon: Users, ready: false, roles: ['ADMIN_APPROVER', 'FINANCE_OFFICER'] },
+    { to: '/members', label: 'Members', icon: Users, ready: true, roles: ['ADMIN_APPROVER', 'FINANCE_OFFICER'] },
+    { to: '/my-id', label: 'My Digital ID', icon: QrCode, ready: true, roles: ['MEMBER'] },
     { to: '/dashboard', label: 'Plans & Fees', icon: Tag, ready: false, roles: ['MEMBER', 'ADMIN_APPROVER', 'FINANCE_OFFICER'] },
     { to: '/dashboard', label: 'Payments', icon: CreditCard, ready: false, roles: ['MEMBER', 'ADMIN_APPROVER', 'FINANCE_OFFICER'] },
     { to: '/dashboard', label: 'Reports', icon: BarChart3, ready: false, roles: ['ADMIN_APPROVER', 'FINANCE_OFFICER'] },
